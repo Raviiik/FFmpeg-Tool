@@ -1,0 +1,23 @@
+[package]
+name = "ffmpeg_tool"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+
+[dependencies]
+regex = "1"
+serde_json = "1"
+shell-words = "1"
+ctrlc = "3"
+rfd = "0.15"
+terminal_size = "0.4"
+resvg = "0.45"
+vtracer = "0.6"
+
+[target.'cfg(windows)'.dependencies]
+enable-ansi-support = "0.2"
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true
